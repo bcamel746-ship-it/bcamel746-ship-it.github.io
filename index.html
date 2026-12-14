@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="refresh" content="60">
+<title>SWARM paper bot — dashboard</title>
+<style>
+:root{--bg:#0b0f16;--card:#141b26;--line:#243043;--fg:#e8eef7;--muted:#8fa2ba;
+--go:#22c55e;--nogo:#ef4444;--neu:#eab308;--exit:#38bdf8}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);
+font:15px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif}
+.wrap{max-width:760px;margin:0 auto;padding:14px 12px 40px}
+header{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;
+padding:12px;background:linear-gradient(135deg,#132033,#0f1520);border:1px solid var(--line);
+border-radius:14px}
+h1{font-size:17px;margin:0;letter-spacing:.4px}
+.tag{font-size:11px;padding:3px 8px;border-radius:999px;background:#1d2b3f;border:1px solid var(--line)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;margin-top:12px}
+.card h2{font-size:13px;margin:0 0 8px;color:var(--muted);text-transform:uppercase;letter-spacing:.6px}
+.muted{color:var(--muted);margin:4px 0}
+.small{font-size:12px}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:12px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px}
+.kpi .lbl{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.5px}
+.kpi .val{font-size:26px;font-weight:700;margin-top:4px}
+.badge{font-size:11px;font-weight:700;padding:2px 7px;border-radius:999px;white-space:nowrap}
+.badge.go{background:rgba(34,197,94,.16);color:var(--go);border:1px solid rgba(34,197,94,.45)}
+.badge.nogo{background:rgba(239,68,68,.16);color:var(--nogo);border:1px solid rgba(239,68,68,.45)}
+.badge.exit{background:rgba(56,189,248,.16);color:var(--exit);border:1px solid rgba(56,189,248,.45)}
+.badge.neutral{background:rgba(234,179,8,.14);color:var(--neu);border:1px solid rgba(234,179,8,.4)}
+.gate{display:flex;flex-wrap:wrap;gap:6px;align-items:baseline;padding:5px 0;border-top:1px dashed var(--line)}
+.gate-name{font-size:12px;font-weight:700;color:#c7d6ea;min-width:74px}
+.gate-reason{font-size:12px;color:var(--muted);flex:1 1 100%}
+.dot{width:9px;height:9px;border-radius:50%;background:var(--neu);display:inline-block;margin-top:4px}
+.dot.go{background:var(--go)} .dot.nogo{background:var(--nogo)}
+.cand-head{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.ticker{font-size:19px;font-weight:700}
+.decision{font-size:12px;color:#c7d6ea;margin-top:8px}
+.gates{margin-top:6px}
+.notes{margin:6px 0 0;padding-left:18px;color:var(--muted);font-size:12px}
+.tbl{width:100%;border-collapse:collapse;font-size:12px}
+.tbl th,.tbl td{text-align:left;padding:5px 4px;border-bottom:1px solid var(--line)}
+.tbl th{color:var(--muted);font-weight:600}
+select,input{background:#182233;border:1px solid var(--line);border-radius:10px;color:var(--fg);padding:8px;width:100%}
+.log{background:#0e1420;border:1px solid var(--line);border-radius:10px;padding:9px;
+font-size:11px;line-height:1.5;overflow-x:auto;white-space:pre-wrap;margin:6px 0 0;color:#cfdcee}
+details summary{cursor:pointer;color:var(--muted);font-size:13px}
+footer{color:var(--muted);font-size:11px;margin-top:16px;text-align:center}
+.warnbar{background:rgba(239,68,68,.12);border:1px solid rgba(239,68,68,.4);color:#ffd7d7;
+border-radius:12px;padding:10px;margin-top:12px;font-size:12px}
+@media(min-width:560px){.grid{grid-template-columns:repeat(3,1fr)} .gate-reason{flex:0 1 auto}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div>
+    <h1>SWARM PAPER BOT</h1>
+    <div class="muted small">update 2026-12-14T23:11:55+07:00 · UTC+7 · auto-refresh 60 detik</div>
+  </div>
+  <div>
+    <span class="tag">mode: paper</span>
+    <span class="tag">run terakhir: 20261214-230158</span>
+    <span class="tag">umur data: 9 menit lalu</span>
+  </div>
+</header>
+
+<div class="grid">
+  <div class="kpi"><div class="lbl">Kandidat</div><div class="val">0</div></div>
+  <div class="kpi"><div class="lbl">BUY</div><div class="val">0</div></div>
+  <div class="kpi"><div class="lbl">SKIP</div><div class="val">0</div></div>
+  <div class="kpi"><div class="lbl">PnL hari ini</div><div class="val">+0.00</div></div>
+  <div class="kpi"><div class="lbl">Posisi terbuka</div><div class="val">0</div></div>
+  <div class="kpi"><div class="lbl">Kandidat di-kill</div><div class="val">2</div></div>
+</div>
+<div class="card"><h2>Kesehatan bot</h2><div class="gate"><span class="dot go"></span><span class="gate-name">Mode bot</span><span class="gate-reason">mode=paper (paper: tanpa key/wallet/dana nyata)</span></div><div class="gate"><span class="dot go"></span><span class="gate-name">Kunci rahasia</span><span class="gate-reason">tidak ada env rahasia terdeteksi</span></div><div class="gate"><span class="dot neutral"></span><span class="gate-name">wallets.txt</span><span class="gate-reason">30 alamat, masih daftar CONTOH → WHALE akan NO-GO `smart 0/3` sampai kamu isi wallet asli</span></div><div class="gate"><span class="dot go"></span><span class="gate-name">Direktori log</span><span class="gate-reason">var/logs</span></div><div class="gate"><span class="dot go"></span><span class="gate-name">Direktori state</span><span class="gate-reason">var/state</span></div><div class="gate"><span class="dot go"></span><span class="gate-name">Direktori laporan</span><span class="gate-reason">var/reports</span></div><div class="gate"><span class="dot go"></span><span class="gate-name">Putaran terakhir</span><span class="gate-reason">run=20261214-230158 · 9 menit lalu · semua seat keluar normal</span></div><div class="gate"><span class="dot go"></span><span class="gate-name">Sumber data</span><span class="gate-reason">tidak ada `no data` pada putaran terakhir</span></div><div class="gate"><span class="dot go"></span><span class="gate-name">API DexScreener</span><span class="gate-reason">token-profiles merespons</span></div><div class="gate"><span class="dot go"></span><span class="gate-name">API Rugcheck</span><span class="gate-reason">report merespons</span></div></div>
+<div class="card"><h2>Kandidat</h2><p class="muted">Tidak ada kandidat baru dinilai pada putaran ini (run 20261214-230158).</p><ul class="notes"><li>token-profiles: 23 mint Solana</li><li>token-boosts: +18 mint baru</li><li>lewati DSP (sudah dinilai 2026-12-14T22:56:09+07:00)</li><li>lewati CBUCKS (sudah dinilai 2026-12-14T22:56:11+07:00)</li></ul></div>
+<div class="card"><h2>Sudah dinilai lebih awal (dari log hari ini)</h2><p class="muted small">Mint di bawah ini sudah pernah dinilai pada putaran sebelumnya, jadi dilewati pada putaran terakhir supaya tidak dihitung dua kali.</p></div><div class="card cand"><div class="cand-head"><span class="ticker">CBUCKS</span><span class="badge nogo">SKIP</span></div><div class="gates"><div class="gate"><span class="gate-name">RUG</span><span class="badge go">GO</span><span class="gate-reason">mint off, freeze off, LP 100%, risiko 0</span></div><div class="gate"><span class="gate-name">BUNDLE</span><span class="badge nogo">NO-GO</span><span class="gate-reason">top10 37.1% &gt; 25%</span></div></div><div class="decision">Keputusan CHIEF: <b>SKIP</b> · killed at BUNDLE · top10 37.1% &gt; 25%</div></div><div class="card cand"><div class="cand-head"><span class="ticker">DSP</span><span class="badge nogo">SKIP</span></div><div class="gates"><div class="gate"><span class="gate-name">RUG</span><span class="badge go">GO</span><span class="gate-reason">mint off, freeze off, LP 100%, risiko 0</span></div><div class="gate"><span class="gate-name">BUNDLE</span><span class="badge nogo">NO-GO</span><span class="gate-reason">top10 65.7% &gt; 25%</span></div></div><div class="decision">Keputusan CHIEF: <b>SKIP</b> · killed at BUNDLE · top10 65.7% &gt; 25%</div></div>
+<div class="card"><h2>Posisi paper terbuka</h2><p class="muted">Kosong. Tidak ada dana nyata di mana pun: semua eksekusi disimulasikan dan dicatat.</p></div>
+<div class="card"><h2>EXIT GUARD</h2>
+  <div class="gate"><span class="gate-name">Status</span><span class="badge go">GO</span><span class="gate-reason">0 posisi terbuka</span></div>
+</div>
+<div class="card"><h2>kills.log (hari ini)</h2><pre class="log">2026-12-14T22:56:09+07:00 · DSP · NO-GO · BUNDLE · top10 65.7% &gt; 25%
+2026-12-14T22:56:11+07:00 · CBUCKS · NO-GO · BUNDLE · top10 37.1% &gt; 25%</pre></div>
+<div class="card"><h2>trades.log (hari ini)</h2><p class="muted">belum ada trade hari ini</p></div>
+<div class="card"><h2>swarm.log (14 baris terakhir)</h2><pre class="log">22:56:05 · SYSTEM · CHIEF mulai putaran 20261214-225605 (mode=paper, parallel=False)
+22:56:09 · BUNDLE · DSP · NO-GO · top10 65.7% &gt; 25%
+22:56:09 · CHIEF · DSP · SKIP · killed at BUNDLE · top10 65.7% &gt; 25%
+22:56:09 · KILLED · DSP · BUNDLE · top10 65.7% &gt; 25%
+22:56:09 · RUG · DSP · GO · mint off, freeze off, LP 100%, risiko 0
+22:56:10 · RUG · CBUCKS · GO · mint off, freeze off, LP 100%, risiko 0
+22:56:11 · BUNDLE · CBUCKS · NO-GO · top10 37.1% &gt; 25%
+22:56:11 · CHIEF · CBUCKS · SKIP · killed at BUNDLE · top10 37.1% &gt; 25%
+22:56:11 · KILLED · CBUCKS · BUNDLE · top10 37.1% &gt; 25%
+22:56:11 · SYSTEM · CHIEF selesai putaran 20261214-225605: beli=0 skip=2 seat=5
+23:01:58 · SYSTEM · CHIEF mulai putaran 20261214-230158 (mode=paper, parallel=False)
+23:02:01 · SYSTEM · CHIEF selesai putaran 20261214-230158: beli=0 skip=0 seat=1</pre></div>
+<div class="card"><details><summary>Ambang gate (bisa diubah di config/gates.json)</summary><div class="gate"><span class="gate-name">UMUM</span><span class="gate-reason">tiket=$25 · maks posisi terbuka=4 · halt rugi harian=$50</span></div><div class="gate"><span class="gate-name">SCOUT</span><span class="gate-reason">min_age_minutes=10 · min_liquidity_usd=20000 · max_candidates_per_run=10 · max_pool_count=6</span></div><div class="gate"><span class="gate-name">GUARD</span><span class="gate-reason">lp_locked_min_pct=90 · block_danger_risks=True · max_transfer_tax_pct=10 · honeypot_min_buys_1h=20 · honeypot_max_sells_1h=0</span></div><div class="gate"><span class="gate-name">BUNDLE</span><span class="gate-reason">insider_bundle_max_pct=20 · dev_max_pct=5 · top10_max_pct=25</span></div><div class="gate"><span class="gate-name">WHALE</span><span class="gate-reason">min_smart_wallets=3 · sell_lookback_minutes=60 · max_wallets_to_scan=20 · scan_wallet_holdings=True</span></div><div class="gate"><span class="gate-name">HEAT</span><span class="gate-reason">min_heat=3.0 · max_price_change_1h_pct=300 · require_buys_gt_sells_m5=True</span></div><div class="gate"><span class="gate-name">SIGNAL</span><span class="gate-reason">required=False · catatan=X/Twitter tidak tersedia tanpa akun; SIGNAL default informatif saja</span></div><div class="gate"><span class="gate-name">EXIT</span><span class="gate-reason">lp_pull_pct=-30 · stop_pct=-25 · panic_sell_ratio=3.0 · whale_dump_supply_pct=5 · watch_dev_wallet=True · tp1_pct=50 · tp1_sell_fraction=40 · tp2_pct=150 · tp2_sell_fraction=40 · trail_from_peak_pct=30 · dead_money_hours=6 · dead_money_min_peak_pct=20</span></div></details></div>
+<footer>
+  paper mode · tanpa private key, tanpa wallet, tanpa transaksi nyata ·
+  data: DexScreener + Rugcheck (publik) · AGPL-3.0<br>
+  dibuat dari artikel @itsbramo + kontrak repo PumpGrok
+</footer>
+</div>
+</body>
+</html>
